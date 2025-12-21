@@ -24,6 +24,15 @@
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
+    
+    <!-- EmailJS Library -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            // ✅ EmailJS Public Key
+            emailjs.init("vTfrWXj2dWQ6xcx7k");
+        })();
+    </script>
 </head>
 <body>
     <!-- Navigation -->
@@ -457,9 +466,10 @@
                     <div class="contact-form-box">
                         <h3>Randevu Formu</h3>
                         <form class="contact-form" id="contactForm">
-                            <input type="text" placeholder="Adınız Soyadınız" required>
-                            <input type="tel" placeholder="Telefon Numaranız" required>
-                            <textarea placeholder="Mesajınız" rows="4" required></textarea>
+                            <input type="text" name="from_name" placeholder="Adınız Soyadınız" required>
+                            <input type="tel" name="phone" placeholder="Telefon Numaranız" required>
+                            <input type="email" name="from_email" placeholder="Email Adresiniz (opsiyonel)">
+                            <textarea name="message" placeholder="Mesajınız" rows="4" required></textarea>
                             <button type="submit" class="submit-btn">Gönder</button>
                         </form>
                     </div>

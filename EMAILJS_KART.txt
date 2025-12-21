@@ -1,0 +1,113 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║          📧 EmailJS KURULUM KARTI - Elif Akil Beauty 🌸                 ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  ✅ ADIM 1: HESAP OLUŞTUR                                               │
+│                                                                          │
+│  🌐 Git: https://www.emailjs.com/                                       │
+│  🔘 "Sign Up Free" bas                                                   │
+│  ✉️  Email ile kayıt ol                                                 │
+│  ✅ Email doğrula                                                        │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  ✅ ADIM 2: EMAIL SERVİSİ BAĞLA                                         │
+│                                                                          │
+│  📧 Email Services → Add New Service                                     │
+│  📮 Gmail seç                                                            │
+│  🔗 Connect Account → Gmail'le giriş yap                                │
+│  📝 Service ID'yi kopyala                                                │
+│                                                                          │
+│  📋 SENIN SERVICE ID: ____________________                              │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  ✅ ADIM 3: TEMPLATE OLUŞTUR                                            │
+│                                                                          │
+│  📝 Email Templates → Create New Template                                │
+│                                                                          │
+│  Subject (Konu):                                                         │
+│  🌸 Yeni Randevu Talebi - {{from_name}}                                │
+│                                                                          │
+│  Content (İçerik):                                                       │
+│  👤 İsim:    {{from_name}}                                              │
+│  📞 Telefon: {{phone}}                                                   │
+│  📧 Email:   {{from_email}}                                             │
+│  💬 Mesaj:   {{message}}                                                │
+│  ⏰ Tarih:   {{send_date}}                                              │
+│                                                                          │
+│  📝 Template ID'yi kopyala                                               │
+│                                                                          │
+│  📋 SENIN TEMPLATE ID: ____________________                             │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  ✅ ADIM 4: PUBLIC KEY AL                                               │
+│                                                                          │
+│  👤 Account → API Keys                                                   │
+│  🔑 Public Key'i kopyala                                                │
+│                                                                          │
+│  📋 SENIN PUBLIC KEY: ____________________                              │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  ✅ ADIM 5: KODLARA YAPIŞTIR                                            │
+│                                                                          │
+│  📁 DOSYA: index.html (satır ~30)                                       │
+│  Bul:   emailjs.init("BURAYA_PUBLIC_KEY_YAPISTIR");                    │
+│  Yaz:   emailjs.init("SENIN_PUBLIC_KEY");                              │
+│                                                                          │
+│  📁 DOSYA: js/main.js (satır ~341)                                      │
+│  Bul:   'BURAYA_SERVICE_ID',                                            │
+│  Yaz:   'SENIN_SERVICE_ID',                                             │
+│                                                                          │
+│  Bul:   'BURAYA_TEMPLATE_ID',                                           │
+│  Yaz:   'SENIN_TEMPLATE_ID',                                            │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  🧪 TEST ET                                                              │
+│                                                                          │
+│  1. Web sitesini aç                                                      │
+│  2. Contact Form'u doldur                                                │
+│  3. Gönder butonuna bas                                                  │
+│  4. "✅ Mesajınız başarıyla gönderildi!" mesajını gör                   │
+│  5. Mail kutunu kontrol et (1-2 dakika içinde gelir)                    │
+└─────────────────────────────────────────────────────────────────────────┘
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║  🎉 TAMAMLANDI!                                                           ║
+║                                                                           ║
+║  ✅ Artık form mesajları mailinize düşecek!                              ║
+║  ✅ WhatsApp entegrasyonu da korundu                                      ║
+║  ✅ Hem mail, hem WhatsApp seçeneği var                                   ║
+║                                                                           ║
+║  📊 LIMIT: 200 email/ay (ücretsiz)                                        ║
+║  ⏱️  SÜRE: 5 dakika                                                       ║
+║  💰 FİYAT: ÜCRETSİZ                                                       ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  🚨 ÖNEMLİ NOTLAR                                                        │
+│                                                                          │
+│  ⚠️  Public Key, Service ID ve Template ID'yi tırnak içinde yaz        │
+│  ⚠️  Her ID farklı bir yerde kullanılır (karıştırma)                   │
+│  ⚠️  Test etmeyi unutma                                                 │
+│  ⚠️  İlk mail 1-2 dakika içinde gelir                                   │
+│  ⚠️  Spam klasörünü kontrol et                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║  📞 DESTEK                                                                 ║
+║                                                                           ║
+║  EmailJS Dokümantasyon: https://www.emailjs.com/docs/                    ║
+║  EmailJS Destek: https://www.emailjs.com/support/                        ║
+║                                                                           ║
+║  Geliştirici: Ferhat Baydır                                               ║
+║  Proje: Elif Akil Beauty Web Sitesi 🌸                                   ║
+║  Tarih: 21 Aralık 2025                                                    ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+

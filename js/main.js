@@ -307,7 +307,7 @@ backToTopButton.addEventListener('click', () => {
 });
 
 // ===================================
-// CONTACT FORM HANDLING
+// CONTACT FORM HANDLING - EmailJS + WhatsApp
 // ===================================
 
 const contactForm = document.getElementById('contactForm');
@@ -315,23 +315,85 @@ const contactForm = document.getElementById('contactForm');
 contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
     
-    const formData = new FormData(contactForm);
-    const name = contactForm.querySelector('input[type="text"]').value;
-    const phone = contactForm.querySelector('input[type="tel"]').value;
-    const message = contactForm.querySelector('textarea').value;
+    // Form verilerini al
+    const name = contactForm.querySelector('input[name="from_name"]').value;
+    const phone = contactForm.querySelector('input[name="phone"]').value;
+    const email = contactForm.querySelector('input[name="from_email"]')?.value || 'Belirtilmemiş';
+    const message = contactForm.querySelector('textarea[name="message"]').value;
     
-    // Create WhatsApp message
-    const whatsappMessage = `Merhaba! Ben ${name}. Randevu almak istiyorum.%0A%0ATelefon: ${phone}%0AMesaj: ${message}`;
-    const whatsappURL = `https://wa.me/905529449275?text=${whatsappMessage}`;
+    // Gönder butonunu disable et
+    const submitBtn = contactForm.querySelector('.submit-btn');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = '📤 Gönderiliyor...';
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.7';
+    submitBtn.style.cursor = 'not-allowed';
     
-    // Open WhatsApp
-    window.open(whatsappURL, '_blank');
+    // EmailJS template parametreleri
+    const templateParams = {
+        from_name: name,
+        phone: phone,
+        from_email: email,
+        message: message,
+        send_date: new Date().toLocaleString('tr-TR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        })
+    };
     
-    // Reset form
-    contactForm.reset();
-    
-    // Show success message
-    alert('Mesajınız WhatsApp üzerinden gönderilecektir.');
+    // EmailJS ile mail gönder
+    emailjs.send(
+        'service_kou55yl',        // ✅ EmailJS Service ID
+        'template_d2rekg7',       // ✅ EmailJS Template ID
+        templateParams
+    )
+    .then((response) => {
+        // ✅ Başarılı - Mail gönderildi
+        console.log('✅ Mail başarıyla gönderildi!', response.status, response.text);
+        
+        // WhatsApp mesajı hazırla
+        const whatsappMessage = `Merhaba! Ben ${name}. Randevu almak istiyorum.%0A%0ATelefon: ${phone}%0AMesaj: ${message}`;
+        const whatsappURL = `https://wa.me/905529449275?text=${whatsappMessage}`;
+        
+        // Başarı mesajı göster
+        alert('✅ Mesajınız başarıyla gönderildi!\n\nEn kısa sürede size dönüş yapacağız. Teşekkür ederiz! 🌸');
+        
+        // WhatsApp'a da yönlendir mi? (opsiyonel)
+        const openWhatsApp = confirm('💬 WhatsApp üzerinden de hemen iletişime geçmek ister misiniz?');
+        if (openWhatsApp) {
+            window.open(whatsappURL, '_blank');
+        }
+        
+        // Formu temizle
+        contactForm.reset();
+        
+    }, (error) => {
+        // ❌ Hata - Mail gönderilemedi
+        console.error('❌ Mail gönderilemedi:', error);
+        
+        // Hata mesajı ve alternatif yöntem sun
+        const tryWhatsApp = confirm('❌ Mesaj gönderilemedi. Sistem hatası oluştu.\n\n💬 WhatsApp üzerinden iletişime geçmek ister misiniz?');
+        
+        if (tryWhatsApp) {
+            // WhatsApp'a yönlendir
+            const whatsappMessage = `Merhaba! Ben ${name}. Randevu almak istiyorum.%0A%0ATelefon: ${phone}%0AMesaj: ${message}`;
+            const whatsappURL = `https://wa.me/905529449275?text=${whatsappMessage}`;
+            window.open(whatsappURL, '_blank');
+        } else {
+            // Telefon numarasını göster
+            alert('📞 Alternatif olarak bizi arayabilirsiniz:\n\n0552 944 92 75');
+        }
+    })
+    .finally(() => {
+        // Butonu tekrar aktif et
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.style.cursor = 'pointer';
+    });
 });
 
 // ===================================
